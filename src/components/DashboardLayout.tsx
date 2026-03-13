@@ -20,6 +20,7 @@ import type { PlaygroundModel } from './ModelPlaygroundPage';
 import { DataHubPage } from './DataHubPage';
 import { CodePage } from './CodePage';
 import { CodeLibraryPage } from './CodeLibraryPage';
+import { TrainingPage } from './TrainingPage';
 
 /* ─────────── NAV DATA ─────────── */
 interface NavItem {
@@ -48,6 +49,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'pentest',     label: 'Pen Test Tools',  icon: 'pi pi-bug',            color: '#FF2D2D', section: 'SECURITY', badge: 'NEW' },
   // DATA
   { id: 'datahub',     label: 'DataHub',         icon: 'pi pi-database',       color: '#00E5A0', section: 'DATA', badge: 'NEW' },
+  // TRAINING
+  { id: 'training',    label: 'Training',        icon: 'pi pi-graduation-cap', color: '#F7DF1E', section: 'TRAINING', badge: 'JS' },
   // INSIGHTS
   { id: 'analytics',   label: 'Analytics',       icon: 'pi pi-chart-line',     color: '#784BA0', section: 'INSIGHTS' },
   { id: 'reports',     label: 'Reports',         icon: 'pi pi-chart-bar',      color: '#FF3CAC', section: 'INSIGHTS' },
@@ -57,7 +60,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'docs',        label: 'Documentation',   icon: 'pi pi-book',           color: '#784BA0', section: 'CONFIGURATION' },
 ];
 
-const SECTIONS = ['WORKSPACE', 'DEV TOOLS', 'CODE', 'SECURITY', 'DATA', 'INSIGHTS', 'CONFIGURATION'];
+const SECTIONS = ['WORKSPACE', 'DEV TOOLS', 'CODE', 'SECURITY', 'DATA', 'TRAINING', 'INSIGHTS', 'CONFIGURATION'];
 
 const SERVICE_STATUS = [
   { label: 'API',     status: 'online' },
@@ -812,6 +815,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ user, onLogout
             ) : activeNav === 'datahub' ? (
               <motion.div key="datahub" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
                 <DataHubPage />
+              </motion.div>
+            ) : activeNav === 'training' ? (
+              <motion.div key="training" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <TrainingPage />
               </motion.div>
             ) : activeNav === 'reports' ? (
               <motion.div key="reports" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
