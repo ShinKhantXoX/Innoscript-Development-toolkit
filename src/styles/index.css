@@ -1,0 +1,35 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-mono, code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* PrimeReact dark theme overrides for InnoScript portal */
+.p-password-input {
+  width: 100% !important;
+}
+
+.p-inputtext::placeholder {
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.p-checkbox .p-checkbox-box.p-highlight {
+  background: linear-gradient(135deg, #FF6B35, #FF3CAC) !important;
+  border-color: transparent !important;
+}
+
+.p-checkbox .p-checkbox-box {
+  border-color: rgba(255, 107, 53, 0.4) !important;
+  background: transparent !important;
+  border-radius: 5px !important;
+}
+
+.p-button.p-button-loading .p-button-icon {
+  color: #fff !important;
+}
