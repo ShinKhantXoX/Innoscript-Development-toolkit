@@ -1,5 +1,5 @@
 import React from 'react';
-import { DatasetTablePanel, type ColumnDef } from './DatasetTablePanel';
+import { DatasetTablePanel,type ColumnDef } from './DatasetTablePanel';
 import { LANGUAGES } from './languages-data';
 
 const ACCENT = '#9ECE6A';
