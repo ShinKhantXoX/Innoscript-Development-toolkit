@@ -21,6 +21,7 @@ import { DataHubPage } from './DataHubPage';
 import { CodePage } from './CodePage';
 import { CodeLibraryPage } from './CodeLibraryPage';
 import { TrainingPage } from './TrainingPage';
+import { FinancePage } from './FinancePage';
 
 /* ─────────── NAV DATA ─────────── */
 interface NavItem {
@@ -49,6 +50,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'pentest',     label: 'Pen Test Tools',  icon: 'pi pi-bug',            color: '#FF2D2D', section: 'SECURITY', badge: 'NEW' },
   // DATA
   { id: 'datahub',     label: 'DataHub',         icon: 'pi pi-database',       color: '#00E5A0', section: 'DATA', badge: 'NEW' },
+  // FINANCE
+  { id: 'finance',     label: 'Finance',          icon: 'pi pi-wallet',          color: '#00E5A0', section: 'FINANCE' },
   // TRAINING
   { id: 'training',    label: 'Training',        icon: 'pi pi-graduation-cap', color: '#F7DF1E', section: 'TRAINING', badge: 'JS' },
   // INSIGHTS
@@ -60,7 +63,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'docs',        label: 'Documentation',   icon: 'pi pi-book',           color: '#784BA0', section: 'CONFIGURATION' },
 ];
 
-const SECTIONS = ['WORKSPACE', 'DEV TOOLS', 'CODE', 'SECURITY', 'DATA', 'TRAINING', 'INSIGHTS', 'CONFIGURATION'];
+const SECTIONS = ['WORKSPACE', 'DEV TOOLS', 'CODE', 'SECURITY', 'DATA', 'FINANCE', 'TRAINING', 'INSIGHTS', 'CONFIGURATION'];
 
 const SERVICE_STATUS = [
   { label: 'API',     status: 'online' },
@@ -823,6 +826,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ user, onLogout
             ) : activeNav === 'reports' ? (
               <motion.div key="reports" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
                 <ReportsPage />
+              </motion.div>
+            ) : activeNav === 'finance' ? (
+              <motion.div key="finance" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <FinancePage />
               </motion.div>
             ) : activeNav === 'config' ? (
               <motion.div key="config" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
